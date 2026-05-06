@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Glass AI - Elite Reasoning & Code</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Liquid Glass Effect */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .liquid-glass-deep {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.15), inset 0 1px 3px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Pill Shape */
+        .pill-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2), inset 0 2px 5px rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0 auto 40px;
+            transition: all 0.3s ease;
+        }
+
+        .pill-face {
+            position: relative;
+            width: 80px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .eyes {
+            display: flex;
+            gap: 30px;
+        }
+
+        .eye {
+            width: 8px;
+            height: 2px;
+            background: #000000;
+            border-radius: 2px;
+        }
+
+        .mouth {
+            width: 30px;
+            height: 15px;
+            border: 2px solid #000000;
+            border-top: none;
+            border-radius: 0 0 30px 30px;
+        }
+
+        /* Loading Rings Animation */
+        .loading-rings {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        .ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0);
+            border-top-color: rgba(255, 255, 255, 0.8);
+            animation: spin 3s linear infinite;
+        }
+
+        .ring:nth-child(1) {
+            border-top-color: rgba(255, 255, 255, 0.8);
+            animation-duration: 3s;
+        }
+
+        .ring:nth-child(2) {
+            width: 85%;
+            height: 85%;
+            top: 7.5%;
+            left: 7.5%;
+            border-right-color: rgba(255, 255, 255, 0.6);
+            animation-duration: 4s;
+            animation-direction: reverse;
+        }
+
+        .ring:nth-child(3) {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            border-bottom-color: rgba(255, 255, 255, 0.4);
+            animation-duration: 5s;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Microphone Button */
+        .mic-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .mic-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .mic-button.active {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+            animation: pulse 0.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.4); }
+            50% { box-shadow: 0 0 60px rgba(255, 255, 255, 0.6); }
+        }
+
+        /* Input Field */
+        .input-field {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 16px 24px;
+            border-radius: 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-field:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Response Area */
+        .response-area {
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .response-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .code-language {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .copy-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .copy-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .code-content {
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .code-content code {
+            color: #e0e0e0;
+        }
+
+        /* Sources Section */
+        .sources-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sources-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .source-card {
+            liquid-glass;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .source-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .source-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .source-url {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        .top-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bottom-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+            border-radius: 20px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            max-width: 700px;
+            align-items: center;
+        }
+
+        /* Scroll smooth */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Response Container */
+        .response-container {
+            max-height: 50vh;
+            overflow-y: auto;
+            padding-right: 10px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .response-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .response-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .response-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .response-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Loading State */
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .status-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Section: Pill & Title -->
+        <div class="top-section">
+            <div class="pill-container" id="pill">
+                <div class="pill-face" id="pillFace">
+                    <div class="eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="loading-rings hidden" id="loadingRings">
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                </div>
+            </div>
+            
+            <h1 style="font-size: 28px; font-weight: 300; text-align: center; letter-spacing: 2px;">
+                LIQUID GLASS AI
+            </h1>
+            <p class="status-text" id="statusText">Elite Reasoning • Code Optimization • Verified Sources</p>
+
+            <!-- Response Area -->
+            <div class="response-container" id="responseContainer">
+                <div class="response-area" id="responseArea"></div>
+            </div>
+        </div>
+
+        <!-- Bottom Section: Input -->
+        <div class="bottom-section">
+            <div class="input-wrapper">
+                <button class="mic-button" id="micButton" title="Voice Input">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v12a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+                
+                <form class="input-wrapper" style="gap: 0; max-width: none; flex: 1;" id="inputForm">
+                    <input 
+                        type="text" 
+                        id="userInput" 
+                        class="input-field" 
+                        placeholder="Ask me anything... I'll provide reasoning, code, and verified sources." 
+                        autocomplete="off"
+                    >
+                    <button 
+                        type="submit" 
+                        class="mic-button" 
+                        title="Send Message"
+                        style="width: 50px; height: 50px; min-width: 50px; margin-left: auto;"
+                    >
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const API_KEY = '38980a1d83cc4fb3bf291e2a5cd6bf83';
+        const API_ENDPOINT = 'https://api.base44.io/v1/chat/completions';
+        
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        const pill = document.getElementById('pill');
+        const pillFace = document.getElementById('pillFace');
+        const loadingRings = document.getElementById('loadingRings');
+        const userInput = document.getElementById('userInput');
+        const inputForm = document.getElementById('inputForm');
+        const responseArea = document.getElementById('responseArea');
+        const responseContainer = document.getElementById('responseContainer');
+        const micButton = document.getElementById('micButton');
+        const statusText = document.getElementById('statusText');
+
+        // ============================================
+        // SPEECH RECOGNITION
+        // ============================================
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+
+        let isListening = false;
+
+        micButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleMicrophone();
+        });
+
+        function toggleMicrophone() {
+            if (isListening) {
+                recognition.abort();
+                isListening = false;
+                micButton.classList.remove('active');
+            } else {
+                recognition.start();
+                isListening = true;
+                micButton.classList.add('active');
+            }
+        }
+
+        recognition.onstart = () => {
+            isListening = true;
+            micButton.classList.add('active');
+            statusText.textContent = 'Listening...';
+        };
+
+        recognition.onresult = (event) => {
+            let transcript = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                transcript += event.results[i][0].transcript;
+            }
+            userInput.value = transcript;
+            isListening = false;
+            micButton.classList.remove('active');
+            statusText.textContent = 'Elite Reasoning • Code Optimization • Verified Sources';
+        };
+
+        recognition.onerror = (event) => {
+            console.error('Speech recognition error:', event.error);
+            isListening = false;
+            micButton.classList.remove('active');
+            statusText.textContent = 'Microphone error. Please try again.';
+        };
+
+        recognition.onend = () => {
+            isListening = false;
+            micButton.classList.remove('active');
+        };
+
+        // ============================================
+        // LOADING ANIMATION
+        // ============================================
+        function startLoading() {
+            pillFace.classList.add('hidden');
+            loadingRings.classList.remove('hidden');
+        }
+
+        function stopLoading() {
+            pillFace.classList.remove('hidden');
+            loadingRings.classList.add('hidden');
+        }
+
+        // ============================================
+        // MAIN API CALL
+        // ============================================
+        async function queryLLM(prompt) {
+            startLoading();
+            statusText.textContent = 'Thinking...';
+            responseArea.innerHTML = '';
+
+            const systemPrompt = `You are an elite AI assistant with expertise in:
+1. Deep human-like reasoning (ChatGPT style) - Provide thorough, logical analysis
+2. Verified sources and citations (Perplexity style) - Include credible URLs when making factual claims
+3. Production-ready code (Claude style) - Write flawless, optimized, well-documented code
+
+Format your responses as follows:
+- Start with your main reasoning/answer in clear paragraphs
+- Include code blocks wrapped in \`\`\`language format with syntax highlighting support
+- End with a "Sources" section listing URLs in JSON format like: {"sources": [{"title": "Source Title", "url": "https://example.com"}]}
+
+Always be concise but thorough. Optimize for clarity and usefulness.`;
+
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4',
+                        messages: [
+                            {
+                                role: 'system',
+                                content: systemPrompt
+                            },
+                            {
+                                role: 'user',
+                                content: prompt
+                            }
+                        ],
+                        temperature: 0.7,
+                        max_tokens: 2000
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const content = data.choices[0].message.content;
+                
+                displayResponse(content);
+                statusText.textContent = 'Elite Reasoning • Code Optimization • Verified Sources';
+                
+            } catch (error) {
+                console.error('LLM Query Error:', error);
+                responseArea.innerHTML = `
+                    <div style="padding: 20px; color: rgba(255, 255, 255, 0.7);">
+                        <p style="margin-bottom: 10px;">⚠️ API Connection Error</p>
+                        <p style="font-size: 14px; color: rgba(255, 255, 255, 0.5);">
+                            ${error.message}
+                        </p>
+                    </div>
+                `;
+                statusText.textContent = 'Error connecting to AI service';
+            } finally {
+                stopLoading();
+            }
+        }
+
+        // ============================================
+        // RESPONSE PROCESSING & DISPLAY
+        // ============================================
+        function displayResponse(content) {
+            responseArea.innerHTML = '';
+            
+            // Parse content for code blocks and sources
+            const codeBlockRegex = /```(\w+)?\n([\s\S]*?)```/g;
+            const sourcesMatch = content.match(/"sources":\s*\[([\s\S]*?)\]/);
+            
+            let textContent = content;
+            let sources = [];
+
+            if (sourcesMatch) {
+                try {
+                    const sourcesJson = JSON.parse('{"sources": [' + sourcesMatch[1] + ']}');
+                    sources = sourcesJson.sources;
+                    // Remove sources from displayed text
+                    textContent = textContent.replace(/"sources":\s*\[([\s\S]*?)\]/g, '').trim();
+                } catch (e) {
+                    console.error('Error parsing sources:', e);
+                }
+            }
+
+            // Replace code blocks
+            let lastIndex = 0;
+            let match;
+            const codeBlockRegexGlobal = /```(\w+)?\n([\s\S]*?)```/g;
+
+            while ((match = codeBlockRegexGlobal.exec(textContent)) !== null) {
+                // Add text before code block
+                if (match.index > lastIndex) {
+                    const textBefore = textContent.substring(lastIndex, match.index).trim();
+                    if (textBefore) {
+                        const p = document.createElement('div');
+                        p.className = 'response-text';
+                        p.textContent = textBefore;
+                        responseArea.appendChild(p);
+                    }
+                }
+
+                // Add code block
+                const language = match[1] || 'javascript';
+                const code = match[2].trim();
+                createCodeBlock(language, code);
+
+                lastIndex = codeBlockRegexGlobal.lastIndex;
+            }
+
+            // Add remaining text
+            if (lastIndex < textContent.length) {
+                const textAfter = textContent.substring(lastIndex).trim();
+                if (textAfter) {
+                    const p = document.createElement('div');
+                    p.className = 'response-text';
+                    p.textContent = textAfter;
+                    responseArea.appendChild(p);
+                }
+            }
+
+            // Add sources section if available
+            if (sources.length > 0) {
+                createSourcesSection(sources);
+            }
+
+            responseArea.classList.add('fade-in');
+            responseContainer.scrollTop = responseContainer.scrollHeight;
+        }
+
+        function createCodeBlock(language, code) {
+            const codeBlock = document.createElement('div');
+            codeBlock.className = 'code-block';
+
+            const header = document.createElement('div');
+            header.className = 'code-header';
+
+            const lang = document.createElement('span');
+            lang.className = 'code-language';
+            lang.textContent = language;
+
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'copy-button';
+            copyBtn.textContent = 'Copy';
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(code);
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                }, 2000);
+            });
+
+            header.appendChild(lang);
+            header.appendChild(copyBtn);
+
+            const content = document.createElement('div');
+            content.className = 'code-content';
+
+            const pre = document.createElement('pre');
+            const codeElem = document.createElement('code');
+            codeElem.className = `language-${language}`;
+            codeElem.textContent = code;
+            
+            pre.appendChild(codeElem);
+            content.appendChild(pre);
+
+            // Syntax highlighting
+            hljs.highlightElement(codeElem);
+
+            codeBlock.appendChild(header);
+            codeBlock.appendChild(content);
+
+            responseArea.appendChild(codeBlock);
+        }
+
+        function createSourcesSection(sources) {
+            const section = document.createElement('div');
+            section.className = 'sources-section';
+
+            const title = document.createElement('div');
+            title.className = 'sources-title';
+            title.textContent = '📚 Sources';
+
+            const grid = document.createElement('div');
+            grid.className = 'sources-grid';
+
+            sources.forEach(source => {
+                const card = document.createElement('a');
+                card.className = 'source-card';
+                card.href = source.url;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+
+                const titleElem = document.createElement('div');
+                titleElem.className = 'source-title';
+                titleElem.textContent = source.title;
+
+                const urlElem = document.createElement('div');
+                urlElem.className = 'source-url';
+                urlElem.textContent = source.url;
+
+                card.appendChild(titleElem);
+                card.appendChild(urlElem);
+                grid.appendChild(card);
+            });
+
+            section.appendChild(title);
+            section.appendChild(grid);
+            responseArea.appendChild(section);
+        }
+
+        // ============================================
+        // FORM SUBMISSION
+        // ============================================
+        inputForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const prompt = userInput.value.trim();
+            
+            if (!prompt) return;
+
+            // Clear input
+            userInput.value = '';
+
+            // Query LLM
+            await queryLLM(prompt);
+        });
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        window.addEventListener('load', () => {
+            statusText.textContent = 'Elite Reasoning • Code Optimization • Verified Sources';
+        });
+    </script>
+</body>
+</html>
